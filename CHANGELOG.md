@@ -10,6 +10,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - `anonymiseur-fr telecharger-modele` command to install the French spaCy model.
 - `py.typed` marker.
 - CI: ruff, mypy and pytest with coverage on Python 3.11 to 3.14.
+- `Anonymiseur.detecter(texte)`: positions and types of the personal data `masquer` replaces.
+- French financial PII benchmark (`uv run bench`): a synthetic, annotated corpus of 700 financial documents with noise and wrong-key decoys (CC-BY-4.0, ready for Hugging Face), entity-level metrics with bootstrap confidence intervals, severity weighting, and a comparison with Presidio, LLM Guard, PrivAiTe, GDPR Pseudonymizer, veil-pii, piimask and a pattern baseline. Method: `docs/benchmark.md`.
 
 ### Changed
 

@@ -1,5 +1,6 @@
 """anonymiseur-fr masquer --table t.json < in.txt > out.txt
-anonymiseur-fr retablir --table t.json < reponse.txt"""
+anonymiseur-fr retablir --table t.json < reponse.txt
+anonymiseur-fr telecharger-modele"""
 
 import argparse
 import json
@@ -12,13 +13,26 @@ def main(argv: list[str] | None = None) -> None:
     sub = p.add_subparsers(dest="cmd", required=True)
     for cmd in ("masquer", "retablir"):
         sub.add_parser(cmd).add_argument("--table", type=Path, required=True, help="fichier JSON jeton -> valeur")
+    sub.add_parser("telecharger-modele", help="installe le modèle spaCy français (réseau)")
     args = p.parse_args(argv)
+
+    if args.cmd == "telecharger-modele":
+        import spacy.cli
+
+        from anonymiseur_fr.core import MODELE_SPACY
+
+        spacy.cli.download(MODELE_SPACY)
+        return
+
     texte = sys.stdin.read()
-
     if args.cmd == "masquer":
-        from anonymiseur_fr.core import Anonymiseur  # import tardif : charger spaCy coûte ~2 s
+        from anonymiseur_fr.core import Anonymiseur, ModeleAbsentError  # import tardif : charger spaCy coûte ~2 s
 
-        masque, table = Anonymiseur().masquer(texte)
+        try:
+            anonymiseur = Anonymiseur()
+        except ModeleAbsentError as e:
+            sys.exit(f"anonymiseur-fr : {e}")
+        masque, table = anonymiseur.masquer(texte)
         # La table contient les vraies données : on ne la crée lisible que par son propriétaire.
         args.table.touch(mode=0o600)
         args.table.write_text(json.dumps(table, ensure_ascii=False, indent=2), encoding="utf-8")

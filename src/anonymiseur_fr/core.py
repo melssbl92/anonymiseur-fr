@@ -1,10 +1,16 @@
 """Masquage réversible des données personnelles françaises."""
 
+import spacy
 from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_analyzer.predefined_recognizers import IbanRecognizer, SpacyRecognizer
 
 ENTITES = ["PERSON", "IBAN_CODE", "FR_NIR", "FR_ADRESSE"]
+MODELE_SPACY = "fr_core_news_md"
+
+
+class ModeleAbsentError(RuntimeError):
+    pass
 
 
 def _nir_valide(nir: str) -> bool:
@@ -46,8 +52,13 @@ class AdresseRecognizer(PatternRecognizer):
 
 
 def _analyseur() -> AnalyzerEngine:
+    # Sans cette vérification, Presidio installerait le modèle en silence (pip install au premier appel).
+    if not spacy.util.is_package(MODELE_SPACY):
+        raise ModeleAbsentError(
+            f"Modèle spaCy {MODELE_SPACY} absent. Installez-le avec : anonymiseur-fr telecharger-modele"
+        )
     nlp = NlpEngineProvider(
-        nlp_configuration={"nlp_engine_name": "spacy", "models": [{"lang_code": "fr", "model_name": "fr_core_news_md"}]}
+        nlp_configuration={"nlp_engine_name": "spacy", "models": [{"lang_code": "fr", "model_name": MODELE_SPACY}]}
     ).create_engine()
     moteur = AnalyzerEngine(nlp_engine=nlp, supported_languages=["fr"])
     # Les recognizers par défaut sont en anglais : on ne garde que ceux utiles, déclarés pour le français.

@@ -7,3 +7,5 @@ __pycache__/
 .coverage
 dist/
 bench/resultats/predictions/
+# notes de travail locales
+notes/

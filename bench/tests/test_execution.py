@@ -55,3 +55,28 @@ def test_balises_absentes(tmp_path):
     readme.write_text("rien")
     with pytest.raises(AssertionError):
         rapport.inserer(readme, "")
+
+
+def test_bench_de_bout_en_bout(tmp_path, monkeypatch):
+    from anonymiseur_bench import __main__ as bench
+
+    for readme in ("README.md", "README.fr.md"):
+        (tmp_path / readme).write_text(f"{rapport.DEBUT}\n{rapport.FIN}\n")
+    monkeypatch.setattr(bench, "RACINE", tmp_path)
+    monkeypatch.setattr(bench, "RESULTATS", tmp_path / "bench" / "resultats")
+    monkeypatch.setattr(generateur, "CORPUS", tmp_path / "corpus.jsonl")
+
+    bench.main(["--outils", "motifs"])
+
+    scores = json.loads((tmp_path / "bench" / "resultats" / "motifs.json").read_text())
+    assert scores["protection"][1] <= scores["protection"][0] <= scores["protection"][2]
+    assert "| Motifs seuls |" in (tmp_path / "README.md").read_text()
+    assert "Entités entièrement masquées" in (tmp_path / "README.fr.md").read_text()
+    assert "## Decoys masked" in (tmp_path / "bench" / "resultats" / "RESULTATS.md").read_text()
+
+
+def test_outil_inconnu():
+    from anonymiseur_bench import __main__ as bench
+
+    with pytest.raises(SystemExit):
+        bench.main(["--outils", "inexistant"])

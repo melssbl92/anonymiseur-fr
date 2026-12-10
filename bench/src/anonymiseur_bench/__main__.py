@@ -71,7 +71,7 @@ def main(argv: list[str] | None = None) -> None:
         parser.error(f"outils inconnus : {', '.join(sorted(inconnus))}")
 
     corpus = generateur.generer()
-    generateur.ecrire(corpus)
+    generateur.ecrire(corpus, generateur.CORPUS)
     machine = f"{platform.platform()}, {os.cpu_count()} CPU"
     (RESULTATS / "predictions").mkdir(parents=True, exist_ok=True)
     for nom in noms:

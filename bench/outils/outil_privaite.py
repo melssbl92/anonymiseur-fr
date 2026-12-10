@@ -1,6 +1,8 @@
 """PrivAiTe, moteur de détection utilisé comme bibliothèque, sans le proxy : PIIEngine(PIIConfig()), donc le
 préréglage par défaut « onnx » et les langues par défaut ["fr", "en"] (le français est la langue de détection).
-Positions : PIIEngine.inspect_text, documentée comme correspondant exactement à ce qui serait remplacé."""
+Positions : PIIEngine.inspect_text, documentée comme correspondant exactement à ce qui serait remplacé.
+GOV_ID et FINANCIAL regroupent plusieurs de nos types (NIR, carte d'identité… ; IBAN, RIB…) : ils comptent
+comme AUTRE."""
 
 NOM = "PrivAiTe"
 PAQUET = "privaite"
@@ -11,8 +13,12 @@ TYPES = {
     "IBAN_CODE": "IBAN",
     "CREDIT_CARD": "CARTE_BANCAIRE",
     "FR_NIR": "NIR",
+    "PER": "PERSONNE",
+    "DATE_OF_BIRTH": "DATE_NAISSANCE",
     "DATE_TIME": "DATE_NAISSANCE",
+    "DATE": "DATE_NAISSANCE",
     "LOCATION": "ADRESSE",
+    "LOC": "ADRESSE",
     "ADDRESS": "ADRESSE",
 }
 

@@ -5,7 +5,7 @@
  "python": "3.13.18",
  "chargement_s": 0.0,
  "secondes_par_1000_mots": 0.0011,
- "machine": "Darwin arm64, 10 cœurs, arm",
+ "machine": "macOS-27.0.1-arm64-arm-64bit-Mach-O, 10 CPU",
  "protection": [
   0.528,
   0.5187,

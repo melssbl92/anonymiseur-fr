@@ -3,9 +3,9 @@
  "version": "0.1.0",
  "configuration": "anonymiseur-fr, version du dépôt, configuration par défaut : Anonymiseur() (seuil 0,4, spaCy fr_core_news_md), positions rendues par Anonymiseur.detecter, c'est-à-dire exactement ce que masquer remplace.",
  "python": "3.13.18",
- "chargement_s": 2.01,
- "secondes_par_1000_mots": 0.0815,
- "machine": "Darwin arm64, 10 cœurs, arm",
+ "chargement_s": 2.02,
+ "secondes_par_1000_mots": 0.0851,
+ "machine": "macOS-27.0.1-arm64-arm-64bit-Mach-O, 10 CPU",
  "protection": [
   0.3508,
   0.3411,

@@ -74,5 +74,5 @@ Notes per tool:
 - **Synthetic is not real.** Templates are written by one author; real documents have more varied layouts, and real OCR errors are not uniform. Faker names follow its own distribution, not the French population's. The corpus measures behaviour on known formats; it does not replace a check on your own documents.
 - **Identity card, passport and BIC formats** follow public descriptions (identity card: 9 alphanumeric characters since 2021, 12 digits before; passport: 2 digits, 2 letters, 5 digits), not an official specification, which we have not found; the NIR special months follow an AMUE document citing INSEE. Both will be checked against official documentation before the matching detectors are written.
 - **The weighting is a choice**; the unweighted figures are always shown next to it.
-- **Timings** come from a single run on one machine, CPU only.
+- **Timings** come from a single run on one machine, with each tool's default device: LLM Guard picks a GPU when one is available (CUDA, or MPS on Apple silicon), the others run on CPU.
 - **Licences of the tools' models** (spaCy French models LGPL-LR, LLM Guard's default model CC-BY-NC-4.0) do not affect the corpus or this repository: they are downloaded only into the benchmark's isolated environments.

@@ -21,8 +21,25 @@ dev = [
     "httpx>=0.27",
     # Hors dépendances publiées : PyPI refuse les URL directes. Les utilisateurs lancent `anonymiseur-fr telecharger-modele`.
     "fr-core-news-md @ https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.8.0/fr_core_news_md-3.8.0-py3-none-any.whl",
+    "ruff>=0.17.6",
+    "mypy>=2.4.1",
+    "pytest-cov>=7.1.0",
 ]
 
 [build-system]
 requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]  # la longueur est gérée par ruff format ; regex et URL restent sur une ligne
+
+[tool.mypy]
+files = ["src"]
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+addopts = "--cov=anonymiseur_fr --cov-report=term-missing"

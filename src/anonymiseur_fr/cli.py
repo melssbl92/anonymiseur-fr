@@ -9,7 +9,9 @@ from pathlib import Path
 
 
 def main(argv: list[str] | None = None) -> None:
-    p = argparse.ArgumentParser(prog="anonymiseur-fr", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(
+        prog="anonymiseur-fr", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     sub = p.add_subparsers(dest="cmd", required=True)
     for cmd in ("masquer", "retablir"):
         sub.add_parser(cmd).add_argument("--table", type=Path, required=True, help="fichier JSON jeton -> valeur")

@@ -1,0 +1,522 @@
+{
+ "outil": "Presidio",
+ "version": "2.2.366",
+ "configuration": "Presidio (presidio-analyzer), configuration par défaut pour le français : AnalyzerEngine avec spaCy fr_core_news_md et les détecteurs prédéfinis chargés pour « fr », analyze(texte, language=\"fr\") sans seuil ni liste d'entités. DATE_TIME compte comme date de naissance et LOCATION comme adresse (correspondance la plus favorable) ; les autres types (ORGANIZATION, NRP, URL…) comptent comme AUTRE.",
+ "python": "3.13.18",
+ "chargement_s": 7.5,
+ "secondes_par_1000_mots": 0.114,
+ "machine": "macOS-27.0.1-arm64-arm-64bit-Mach-O, 10 CPU",
+ "protection": [
+  0.5293,
+  0.5161,
+  0.5418
+ ],
+ "protection_ponderee": [
+  0.5267,
+  0.5132,
+  0.5403
+ ],
+ "leurres_masques": [
+  0.065,
+  0.0451,
+  0.0879
+ ],
+ "precision_caracteres": [
+  0.5363,
+  0.5232,
+  0.5485
+ ],
+ "par_type": {
+  "NIR": {
+   "entites": 261,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "NUMERO_FISCAL": {
+   "entites": 318,
+   "protection": [
+    0.1761,
+    0.1353,
+    0.2183
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "CARTE_IDENTITE": {
+   "entites": 270,
+   "protection": [
+    0.1963,
+    0.1549,
+    0.2463
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PASSEPORT": {
+   "entites": 203,
+   "protection": [
+    0.0049,
+    0.0,
+    0.0159
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PERSONNE": {
+   "entites": 2696,
+   "protection": [
+    0.7322,
+    0.7113,
+    0.7522
+   ],
+   "precision": [
+    0.5473,
+    0.5308,
+    0.5622
+   ],
+   "rappel": [
+    0.7852,
+    0.767,
+    0.8036
+   ],
+   "f1": [
+    0.6451,
+    0.6317,
+    0.6572
+   ],
+   "f1_strict": [
+    0.3494,
+    0.3309,
+    0.3668
+   ]
+  },
+  "IBAN": {
+   "entites": 425,
+   "protection": [
+    0.9012,
+    0.869,
+    0.9271
+   ],
+   "precision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rappel": [
+    0.8965,
+    0.8636,
+    0.9218
+   ],
+   "f1": [
+    0.9454,
+    0.9268,
+    0.9593
+   ],
+   "f1_strict": [
+    0.9454,
+    0.9268,
+    0.9593
+   ]
+  },
+  "RIB": {
+   "entites": 217,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "CARTE_BANCAIRE": {
+   "entites": 200,
+   "protection": [
+    0.01,
+    0.0,
+    0.0248
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ADRESSE": {
+   "entites": 632,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.2089,
+    0.1949,
+    0.2222
+   ],
+   "rappel": [
+    0.6456,
+    0.6073,
+    0.6799
+   ],
+   "f1": [
+    0.3157,
+    0.2968,
+    0.3338
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "EMAIL": {
+   "entites": 462,
+   "protection": [
+    0.9978,
+    0.9932,
+    1.0
+   ],
+   "precision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rappel": [
+    0.9957,
+    0.9889,
+    1.0
+   ],
+   "f1": [
+    0.9978,
+    0.9944,
+    1.0
+   ],
+   "f1_strict": [
+    0.9978,
+    0.9944,
+    1.0
+   ]
+  },
+  "TELEPHONE": {
+   "entites": 473,
+   "protection": [
+    0.9281,
+    0.9048,
+    0.9503
+   ],
+   "precision": [
+    0.5821,
+    0.5451,
+    0.6167
+   ],
+   "rappel": [
+    0.9366,
+    0.9136,
+    0.9576
+   ],
+   "f1": [
+    0.718,
+    0.6873,
+    0.7455
+   ],
+   "f1_strict": [
+    0.7115,
+    0.6828,
+    0.7397
+   ]
+  },
+  "DATE_NAISSANCE": {
+   "entites": 491,
+   "protection": [
+    0.7739,
+    0.7364,
+    0.8077
+   ],
+   "precision": [
+    0.1816,
+    0.1584,
+    0.205
+   ],
+   "rappel": [
+    0.7739,
+    0.7364,
+    0.8077
+   ],
+   "f1": [
+    0.2941,
+    0.2617,
+    0.3256
+   ],
+   "f1_strict": [
+    0.2941,
+    0.2617,
+    0.3256
+   ]
+  },
+  "SIREN": {
+   "entites": 228,
+   "protection": [
+    0.136,
+    0.0928,
+    0.1806
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "SIRET": {
+   "entites": 228,
+   "protection": [
+    0.0395,
+    0.0175,
+    0.0658
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "BIC": {
+   "entites": 244,
+   "protection": [
+    0.4098,
+    0.3551,
+    0.4717
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "par_document": {
+  "avis_imposition": [
+   0.3272,
+   0.287,
+   0.3661
+  ],
+  "bulletin_salaire": [
+   0.2323,
+   0.1985,
+   0.2631
+  ],
+  "compte_rendu_patrimonial": [
+   0.6603,
+   0.6373,
+   0.682
+  ],
+  "email_client": [
+   0.6464,
+   0.6187,
+   0.6757
+  ],
+  "fiche_kyc": [
+   0.5102,
+   0.4908,
+   0.53
+  ],
+  "lettre_mission": [
+   0.5884,
+   0.5637,
+   0.6129
+  ],
+  "releve_bancaire": [
+   0.3849,
+   0.36,
+   0.4071
+  ]
+ },
+ "par_bruit": {
+  "propre": [
+   0.5679,
+   0.5496,
+   0.585
+  ],
+  "bruite": [
+   0.4915,
+   0.4734,
+   0.5086
+  ]
+ },
+ "leurres_par_type": {
+  "CARTE_BANCAIRE": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "NIR": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "NUMERO_FISCAL": [
+   0.2148,
+   0.1519,
+   0.2826
+  ],
+  "SIREN": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

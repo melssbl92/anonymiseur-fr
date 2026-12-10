@@ -1,0 +1,522 @@
+{
+ "outil": "anonymiseur-fr",
+ "version": "0.1.0",
+ "configuration": "anonymiseur-fr, version du dépôt, configuration par défaut : Anonymiseur() (seuil 0,4, spaCy fr_core_news_md), positions rendues par Anonymiseur.detecter, c'est-à-dire exactement ce que masquer remplace.",
+ "python": "3.13.18",
+ "chargement_s": 2.01,
+ "secondes_par_1000_mots": 0.0815,
+ "machine": "Darwin arm64, 10 cœurs, arm",
+ "protection": [
+  0.3508,
+  0.3411,
+  0.3606
+ ],
+ "protection_ponderee": [
+  0.4012,
+  0.3892,
+  0.4126
+ ],
+ "leurres_masques": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "precision_caracteres": [
+  0.7445,
+  0.7351,
+  0.7533
+ ],
+ "par_type": {
+  "NIR": {
+   "entites": 261,
+   "protection": [
+    0.8314,
+    0.7849,
+    0.8731
+   ],
+   "precision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rappel": [
+    0.8314,
+    0.7849,
+    0.8731
+   ],
+   "f1": [
+    0.9079,
+    0.8795,
+    0.9322
+   ],
+   "f1_strict": [
+    0.9079,
+    0.8795,
+    0.9322
+   ]
+  },
+  "NUMERO_FISCAL": {
+   "entites": 318,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "CARTE_IDENTITE": {
+   "entites": 270,
+   "protection": [
+    0.0556,
+    0.0299,
+    0.0844
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PASSEPORT": {
+   "entites": 203,
+   "protection": [
+    0.0049,
+    0.0,
+    0.0159
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PERSONNE": {
+   "entites": 2696,
+   "protection": [
+    0.7029,
+    0.6824,
+    0.7232
+   ],
+   "precision": [
+    0.5498,
+    0.5334,
+    0.5649
+   ],
+   "rappel": [
+    0.7852,
+    0.767,
+    0.8036
+   ],
+   "f1": [
+    0.6468,
+    0.6332,
+    0.659
+   ],
+   "f1_strict": [
+    0.3503,
+    0.3318,
+    0.3678
+   ]
+  },
+  "IBAN": {
+   "entites": 425,
+   "protection": [
+    0.7318,
+    0.6837,
+    0.7741
+   ],
+   "precision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rappel": [
+    0.7176,
+    0.6713,
+    0.7596
+   ],
+   "f1": [
+    0.8356,
+    0.8033,
+    0.8634
+   ],
+   "f1_strict": [
+    0.8356,
+    0.8033,
+    0.8634
+   ]
+  },
+  "RIB": {
+   "entites": 217,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "CARTE_BANCAIRE": {
+   "entites": 200,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "ADRESSE": {
+   "entites": 632,
+   "protection": [
+    0.1028,
+    0.0797,
+    0.1268
+   ],
+   "precision": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rappel": [
+    0.4146,
+    0.3756,
+    0.4516
+   ],
+   "f1": [
+    0.5861,
+    0.5461,
+    0.6222
+   ],
+   "f1_strict": [
+    0.1454,
+    0.1141,
+    0.1783
+   ]
+  },
+  "EMAIL": {
+   "entites": 462,
+   "protection": [
+    0.0974,
+    0.0724,
+    0.1244
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "TELEPHONE": {
+   "entites": 473,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "DATE_NAISSANCE": {
+   "entites": 491,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "SIREN": {
+   "entites": 228,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "SIRET": {
+   "entites": 228,
+   "protection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "BIC": {
+   "entites": 244,
+   "protection": [
+    0.1189,
+    0.076,
+    0.1638
+   ],
+   "precision": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rappel": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "f1_strict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "par_document": {
+  "avis_imposition": [
+   0.2419,
+   0.2062,
+   0.2805
+  ],
+  "bulletin_salaire": [
+   0.315,
+   0.286,
+   0.3439
+  ],
+  "compte_rendu_patrimonial": [
+   0.4325,
+   0.4114,
+   0.4541
+  ],
+  "email_client": [
+   0.4,
+   0.3744,
+   0.4269
+  ],
+  "fiche_kyc": [
+   0.3136,
+   0.2948,
+   0.3311
+  ],
+  "lettre_mission": [
+   0.345,
+   0.3227,
+   0.3671
+  ],
+  "releve_bancaire": [
+   0.3023,
+   0.281,
+   0.3227
+  ]
+ },
+ "par_bruit": {
+  "propre": [
+   0.3922,
+   0.3807,
+   0.4046
+  ],
+  "bruite": [
+   0.3105,
+   0.296,
+   0.3249
+  ]
+ },
+ "leurres_par_type": {
+  "CARTE_BANCAIRE": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "NIR": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "NUMERO_FISCAL": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "SIREN": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+}

@@ -85,6 +85,25 @@ uvicorn anonymiseur_fr.api:app
 
 The API is stateless: the server keeps neither the text nor the table, the client holds the table between the two calls. Texts are limited to 100,000 characters. Interactive docs at `http://127.0.0.1:8000/docs`. The API has no authentication: run it on a trusted network only.
 
+## Benchmark
+
+Measured on a public, reproducible corpus of 700 synthetic French financial documents (tax notices, KYC forms, engagement letters, bank statements, payslips, client emails, meeting notes), half of them with OCR-like noise. **Entities fully masked** is the share of personal data whose every letter and digit is hidden from the LLM. **Decoys** are case or transaction numbers shaped like a NIR, tax number, SIREN or card number but with a wrong check key: masking them is a false positive. Brackets: 95% bootstrap confidence intervals. Each tool runs in its default configuration, in its own pinned environment.
+
+<!-- bench:debut -->
+| Tool | Version | Entities fully masked | Severity-weighted | Decoys masked ↓ | Char. precision | s / 1,000 words |
+| --- | --- | --- | --- | --- | --- | --- |
+| PrivAiTe | 0.8.5 | **80.9% [79.4–82.4]** | 80.3% [78.8–81.9] | 93.3% [91.0–95.5] | 69.1% [68.0–70.0] | 1.255 |
+| Presidio | 2.2.366 | **52.9% [51.6–54.2]** | 52.7% [51.3–54.0] | 6.5% [4.5–8.8] | 53.6% [52.3–54.9] | 0.114 |
+| Motifs seuls | 0.1.0 | **52.8% [51.9–53.7]** | 48.9% [47.9–49.9] | 97.6% [96.1–98.8] | 73.7% [72.3–74.9] | 0.001 |
+| LLM Guard | 0.3.16 | **46.2% [45.0–47.4]** | 49.1% [47.8–50.4] | 33.5% [29.6–37.8] | 86.9% [85.8–87.9] | 0.818 |
+| anonymiseur-fr | 0.1.0 | **35.1% [34.1–36.1]** | 40.1% [38.9–41.3] | 0.0% [0.0–0.0] | 74.5% [73.5–75.3] | 0.082 |
+| piimask | 0.2.0 | **34.6% [33.7–35.5]** | 32.0% [31.1–32.9] | 78.5% [74.8–82.0] | 87.4% [86.5–88.3] | 0.001 |
+| GDPR Pseudonymizer | 2.3.2 | **31.5% [30.4–32.6]** | 34.4% [33.2–35.7] | 0.2% [0.0–0.6] | 52.6% [51.1–54.0] | 0.088 |
+| veil-pii | 0.5.0 | **15.7% [14.9–16.4]** | 15.3% [14.6–16.1] | 0.0% [0.0–0.0] | 100.0% [100.0–100.0] | 0.003 |
+<!-- bench:fin -->
+
+This is the baseline before French identifiers are added: anonymiseur-fr 0.1.0 only detects names, IBAN, NIR and addresses. Per-type, per-document and clean/noisy tables: [bench/resultats/RESULTATS.md](bench/resultats/RESULTATS.md). Method, tool configurations, severity scale and limits: [docs/benchmark.md](docs/benchmark.md). Dataset card: [bench/corpus/README.md](bench/corpus/README.md). Regenerate everything with `uv run bench`.
+
 ## Limitations
 
 - **Names**: detection depends on the spaCy model. Rare, lowercase or misspelled names can slip through. Review the masked text before sending it.
@@ -100,6 +119,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). To report a leak: [SECURITY.md](SECURITY
 ```bash
 uv sync
 uv run pytest
+uv run bench --outils anonymiseur-fr,motifs   # benchmark, light tools only
 ```
 
 Tests use synthetic data only.

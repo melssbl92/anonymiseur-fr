@@ -85,6 +85,25 @@ uvicorn anonymiseur_fr.api:app
 
 L'API est sans état : le serveur ne conserve ni le texte ni la table, c'est le client qui garde la table entre les deux appels. Textes limités à 100 000 caractères. Documentation interactive sur `http://127.0.0.1:8000/docs`. L'API n'a pas d'authentification : ne l'exposez que sur un réseau de confiance.
 
+## Benchmark
+
+Mesuré sur un corpus public et reproductible de 700 documents financiers français factices (avis d'imposition, fiches KYC, lettres de mission, relevés bancaires, bulletins de salaire, emails clients, comptes rendus de rendez-vous), dont la moitié avec du bruit de type OCR. **Entités entièrement masquées** : part des données personnelles dont chaque lettre et chaque chiffre est caché au LLM. Les **leurres** sont des numéros de dossier ou de transaction qui ont la forme d'un NIR, d'un numéro fiscal, d'un SIREN ou d'une carte, mais une clé fausse : les masquer est un faux positif. Entre crochets : intervalles de confiance à 95 % par bootstrap. Chaque outil tourne dans sa configuration par défaut, dans son propre environnement à versions figées.
+
+<!-- bench:debut -->
+| Outil | Version | Entités entièrement masquées | Pondéré par la gravité | Leurres masqués ↓ | Précision (caractères) | s / 1 000 mots |
+| --- | --- | --- | --- | --- | --- | --- |
+| PrivAiTe | 0.8.5 | **80,9 % [79,4–82,4]** | 80,3 % [78,8–81,9] | 93,3 % [91,0–95,5] | 69,1 % [68,0–70,0] | 1,255 |
+| Presidio | 2.2.366 | **52,9 % [51,6–54,2]** | 52,7 % [51,3–54,0] | 6,5 % [4,5–8,8] | 53,6 % [52,3–54,9] | 0,114 |
+| Motifs seuls | 0.1.0 | **52,8 % [51,9–53,7]** | 48,9 % [47,9–49,9] | 97,6 % [96,1–98,8] | 73,7 % [72,3–74,9] | 0,001 |
+| LLM Guard | 0.3.16 | **46,2 % [45,0–47,4]** | 49,1 % [47,8–50,4] | 33,5 % [29,6–37,8] | 86,9 % [85,8–87,9] | 0,818 |
+| anonymiseur-fr | 0.1.0 | **35,1 % [34,1–36,1]** | 40,1 % [38,9–41,3] | 0,0 % [0,0–0,0] | 74,5 % [73,5–75,3] | 0,082 |
+| piimask | 0.2.0 | **34,6 % [33,7–35,5]** | 32,0 % [31,1–32,9] | 78,5 % [74,8–82,0] | 87,4 % [86,5–88,3] | 0,001 |
+| GDPR Pseudonymizer | 2.3.2 | **31,5 % [30,4–32,6]** | 34,4 % [33,2–35,7] | 0,2 % [0,0–0,6] | 52,6 % [51,1–54,0] | 0,088 |
+| veil-pii | 0.5.0 | **15,7 % [14,9–16,4]** | 15,3 % [14,6–16,1] | 0,0 % [0,0–0,0] | 100,0 % [100,0–100,0] | 0,003 |
+<!-- bench:fin -->
+
+C'est le point de départ, avant l'ajout des identifiants français : anonymiseur-fr 0.1.0 ne détecte que les noms, IBAN, NIR et adresses. Tableaux par type, par document et propre/bruité : [bench/resultats/RESULTATS.md](bench/resultats/RESULTATS.md) (en anglais). Méthode, configuration des outils, barème de gravité et limites : [docs/benchmark.md](docs/benchmark.md). Fiche du dataset : [bench/corpus/README.md](bench/corpus/README.md). Tout se régénère avec `uv run bench`.
+
 ## Limites
 
 - **Noms** : la détection dépend du modèle spaCy. Les noms rares, en minuscules ou mal orthographiés peuvent passer. Relisez le texte masqué avant de l'envoyer.
@@ -100,6 +119,7 @@ Voir [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais). Pour signaler une fuite : 
 ```bash
 uv sync
 uv run pytest
+uv run bench --outils anonymiseur-fr,motifs   # benchmark, outils légers seulement
 ```
 
 Les tests n'utilisent que des données factices.

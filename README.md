@@ -1,8 +1,10 @@
 # anonymiseur-fr
 
-Masque les données personnelles françaises d'un texte avant de l'envoyer à un LLM, puis rétablit les vraies valeurs dans la réponse.
+[Version française](README.fr.md)
 
-Utile quand on veut faire résumer un dossier client, rédiger un courrier ou classer des emails avec un LLM externe sans lui transmettre de données personnelles (RGPD, secret professionnel).
+Pseudonymises French personal data in a text before it is sent to an LLM, then restores the real values in the LLM's answer.
+
+Built for teams that want an external LLM to summarise a client file, draft a letter or sort emails without sending it personal data (GDPR, professional secrecy).
 
 ```
 Jean Dupont habite 12 rue de la Paix, 75002 Paris. IBAN FR76 3000 6000 0112 3456 7890 189.
@@ -10,46 +12,55 @@ Jean Dupont habite 12 rue de la Paix, 75002 Paris. IBAN FR76 3000 6000 0112 3456
 <PERSON_1> habite <FR_ADRESSE_1>. IBAN <IBAN_CODE_1>.
         ↓ LLM
 Courrier pour <PERSON_1> : nous confirmons le prélèvement sur <IBAN_CODE_1>.
-        ↓ rétablir
+        ↓ retablir
 Courrier pour Jean Dupont : nous confirmons le prélèvement sur FR76 3000 6000 0112 3456 7890 189.
 ```
 
-## Données détectées
+This is **pseudonymisation** in the sense of GDPR Art. 4(5), not anonymisation: whoever holds the mapping table can restore the data. The masked text is still personal data; it just no longer reveals it to the LLM.
 
-| Jeton | Donnée | Méthode |
+## Detected data
+
+| Token | Data | Method |
 | --- | --- | --- |
-| `<PERSON_n>` | Nom de personne | NER spaCy `fr_core_news_md` |
-| `<IBAN_CODE_n>` | IBAN | Motif + clé de contrôle (Presidio) |
-| `<FR_NIR_n>` | Numéro de sécurité sociale | Motif + clé de contrôle sur 97, Corse 2A/2B comprise |
-| `<FR_ADRESSE_n>` | Adresse postale | Motif : numéro + type de voie, code postal et ville facultatifs |
+| `<PERSON_n>` | Person name | spaCy NER `fr_core_news_md` |
+| `<IBAN_CODE_n>` | IBAN | Pattern + check key (Presidio) |
+| `<FR_NIR_n>` | French social security number (NIR) | Pattern + mod-97 check key, Corsica 2A/2B included |
+| `<FR_ADRESSE_n>` | Postal address | Pattern: number + street type, postcode and city optional |
 
-Une même valeur reçoit toujours le même jeton : le LLM comprend que deux mentions désignent la même personne. Un NIR ou un IBAN dont la clé est fausse n'est pas masqué, ce qui évite de masquer des numéros de dossier.
+The same value always gets the same token, so the LLM understands that two mentions refer to the same person. A NIR or IBAN with a wrong check key is not masked, which avoids masking case numbers.
 
 ## Installation
 
-Python 3.10 ou plus, avec [uv](https://docs.astral.sh/uv/) :
+Python 3.11 or later.
 
 ```bash
-uv sync
+pip install git+https://github.com/melssbl92/anonymiseur-fr
+anonymiseur-fr telecharger-modele
 ```
 
-Le modèle spaCy français (environ 40 Mo) est installé avec les dépendances.
+The second command downloads the French spaCy model `fr_core_news_md` (62 MB installed, LGPL-LR license, distributed separately from this package). It is the only step that needs the network: anonymiseur-fr never downloads anything on its own, and raises `ModeleAbsentError` if the model is missing.
 
-## Utilisation
-
-### En ligne de commande
+In a uv project, add the model to your own dependencies instead, otherwise `uv sync` removes it:
 
 ```bash
-echo "Jean Dupont, IBAN FR76 3000 6000 0112 3456 7890 189" | uv run anonymiseur-fr masquer --table client.table.json
+uv add "fr-core-news-md @ https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.8.0/fr_core_news_md-3.8.0-py3-none-any.whl"
+```
+
+## Usage
+
+### Command line
+
+```bash
+echo "Jean Dupont, IBAN FR76 3000 6000 0112 3456 7890 189" | anonymiseur-fr masquer --table client.table.json
 # <PERSON_1>, IBAN <IBAN_CODE_1>
 
-echo "Bonjour <PERSON_1>" | uv run anonymiseur-fr retablir --table client.table.json
+echo "Bonjour <PERSON_1>" | anonymiseur-fr retablir --table client.table.json
 # Bonjour Jean Dupont
 ```
 
-La table est créée lisible par son seul propriétaire (droits `600`).
+The table holds the real data. It is written readable by its owner only (`600`).
 
-### En Python
+### Python
 
 ```python
 from anonymiseur_fr import Anonymiseur
@@ -60,31 +71,39 @@ reponse = appeler_llm(masque)
 print(Anonymiseur.retablir(reponse, table))
 ```
 
-### API HTTP
+### HTTP API
 
 ```bash
-uv run uvicorn anonymiseur_fr.api:app
+uvicorn anonymiseur_fr.api:app
 ```
 
-| Route | Entrée | Sortie |
+| Route | Input | Output |
 | --- | --- | --- |
 | `POST /masquer` | `{"texte": "..."}` | `{"texte": "...", "table": {"<PERSON_1>": "Jean Dupont"}}` |
 | `POST /retablir` | `{"texte": "...", "table": {...}}` | `{"texte": "..."}` |
 | `GET /sante` | | `{"statut": "ok"}` |
 
-L'API est sans état : le serveur ne conserve ni le texte ni la table, c'est le client qui garde la table entre les deux appels. Textes limités à 100 000 caractères. Documentation interactive sur `http://127.0.0.1:8000/docs`.
+The API is stateless: the server keeps neither the text nor the table, the client holds the table between the two calls. Texts are limited to 100,000 characters. Interactive docs at `http://127.0.0.1:8000/docs`. The API has no authentication: run it on a trusted network only.
 
-## Limites
+## Limitations
 
-- **Noms** : la détection dépend du modèle spaCy. Les noms rares, en minuscules ou mal orthographiés peuvent passer. Relisez le texte masqué avant de l'envoyer.
-- **Adresses** : seules les adresses avec un numéro et un type de voie courant (rue, avenue, boulevard…) sont reconnues. Les lieux-dits et boîtes postales ne le sont pas.
-- **Non couverts** : emails, téléphones, dates de naissance, numéros fiscaux. Presidio permet d'ajouter ces détecteurs dans `core.py`.
-- Le LLM doit recopier les jetons tels quels. S'il les modifie (`<Person_1>`), ils ne sont pas rétablis.
+- **Names**: detection depends on the spaCy model. Rare, lowercase or misspelled names can slip through. Review the masked text before sending it.
+- **Addresses**: only addresses with a number and a common street type (rue, avenue, boulevard…) are detected. Localities without a street and PO boxes are not.
+- **Not covered yet**: emails, phone numbers, dates of birth, tax numbers.
+- The LLM must copy tokens verbatim. If it changes them (`<Person_1>`), they are not restored.
+- If the source text already contains a string shaped like a token (`<PERSON_1>`), restoration replaces it too.
 
-## Tests
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a leak: [SECURITY.md](SECURITY.md).
 
 ```bash
+uv sync
 uv run pytest
 ```
 
-Les tests n'utilisent que des données factices.
+Tests use synthetic data only.
+
+## License
+
+[Apache-2.0](LICENSE). The spaCy model `fr_core_news_md` is not part of this package and keeps its own license (LGPL-LR).

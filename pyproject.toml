@@ -1,7 +1,7 @@
 [project]
 name = "anonymiseur-fr"
 version = "0.1.0"
-description = "Masque noms, IBAN, NIR et adresses avant envoi à un LLM, puis rétablit les valeurs dans la réponse."
+description = "Pseudonymises French personal data (names, IBAN, NIR, addresses) before sending text to an LLM, then restores the values in the answer."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]

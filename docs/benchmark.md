@@ -65,7 +65,7 @@ Notes per tool:
 
 - **LLM Guard**: its `Anonymize` scanner only accepts English and Chinese (`language` must be `en` or `zh`): this is a limitation of the tool, not a choice made to disadvantage it. It runs in its default configuration, with its default model `Isotonic/deberta-v3-base_finetuned_ai4privacy_v2`. That model is licensed CC-BY-NC-4.0 (non-commercial), which matters for a firm considering it in production. LLM Guard requires Python < 3.13 and pins its own Presidio version, hence its separate environment.
 - **GDPR Pseudonymizer** is designed with mandatory human validation of every entity. We measure its automatic detection before that validation, the one its parallel batch mode uses. It only looks for persons, places and organisations by design.
-- **PrivAiTe** is a proxy; we use its detection engine as a library (`PIIEngine.inspect_text`, documented as matching exactly what would be replaced), with its default preset and default languages (French first).
+- **PrivAiTe** is a proxy; we use its detection engine as a library (`PIIEngine.inspect_text`, documented as matching exactly what would be replaced), with its default preset (`onnx`, which runs the `openai/privacy-filter` model, Apache-2.0) and default languages (French first).
 - **Pattern baseline** (`Motifs seuls`): one regular expression per format, no check key, no context, no model. Written by us, knowing the generator's formats: its recall is an upper bound of what format alone can do, not a realistic tool. It shows what the check key adds, mostly on decoys.
 - **anonymiseur-fr** is measured as published, through `Anonymiseur.detecter`, the positions `masquer` replaces.
 

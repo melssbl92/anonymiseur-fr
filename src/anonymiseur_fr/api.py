@@ -4,13 +4,14 @@ Sans état : la table de correspondance est rendue au client, le serveur ne gard
 """
 
 from functools import lru_cache
+from importlib.metadata import version
 
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
 from anonymiseur_fr.core import Anonymiseur
 
-app = FastAPI(title="anonymiseur-fr", version="0.1.0")
+app = FastAPI(title="anonymiseur-fr", version=version("anonymiseur-fr"))
 
 MAX = 100_000  # caractères : borne l'entrée pour éviter de bloquer spaCy sur un texte énorme
 

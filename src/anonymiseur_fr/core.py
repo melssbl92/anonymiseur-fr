@@ -1,7 +1,7 @@
 """Masquage réversible des données personnelles françaises."""
 
 import spacy
-from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerResult
+from presidio_analyzer import AnalyzerEngine, Pattern, PatternRecognizer, RecognizerRegistry, RecognizerResult
 from presidio_analyzer.nlp_engine import NlpEngineProvider
 from presidio_analyzer.predefined_recognizers import IbanRecognizer, SpacyRecognizer
 
@@ -21,7 +21,7 @@ def _nir_valide(nir: str) -> bool:
 
 
 class NirRecognizer(PatternRecognizer):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(
             supported_entity="FR_NIR",
             supported_language="fr",
@@ -37,7 +37,7 @@ class AdresseRecognizer(PatternRecognizer):
     # shortcut: regex sur les voies courantes, rate les lieux-dits et adresses sans numéro ; passer à un modèle NER dédié si besoin
     VOIES = r"(?:rue|avenue|av\.|boulevard|bd|place|allée|impasse|chemin|route|quai|cours|square)"
 
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(
             supported_entity="FR_ADRESSE",
             supported_language="fr",
@@ -60,18 +60,17 @@ def _analyseur() -> AnalyzerEngine:
     nlp = NlpEngineProvider(
         nlp_configuration={"nlp_engine_name": "spacy", "models": [{"lang_code": "fr", "model_name": MODELE_SPACY}]}
     ).create_engine()
-    moteur = AnalyzerEngine(nlp_engine=nlp, supported_languages=["fr"])
-    # Les recognizers par défaut sont en anglais : on ne garde que ceux utiles, déclarés pour le français.
-    for r in list(moteur.registry.recognizers):
-        moteur.registry.remove_recognizer(r.name)
-    for r in (
-        SpacyRecognizer(supported_language="fr", supported_entities=["PERSON"]),
-        IbanRecognizer(supported_language="fr"),
-        NirRecognizer(),
-        AdresseRecognizer(),
-    ):
-        moteur.registry.add_recognizer(r)
-    return moteur
+    # Registre explicite : les recognizers par défaut de Presidio sont déclarés pour l'anglais.
+    registre = RecognizerRegistry(
+        recognizers=[
+            SpacyRecognizer(supported_language="fr", supported_entities=["PERSON"]),
+            IbanRecognizer(supported_language="fr"),
+            NirRecognizer(),
+            AdresseRecognizer(),
+        ],
+        supported_languages=["fr"],
+    )
+    return AnalyzerEngine(nlp_engine=nlp, registry=registre, supported_languages=["fr"])
 
 
 def _sans_chevauchement(resultats: list[RecognizerResult]) -> list[RecognizerResult]:

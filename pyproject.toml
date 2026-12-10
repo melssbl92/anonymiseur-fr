@@ -5,7 +5,7 @@ description = "Pseudonymises French personal data (names, IBAN, NIR, addresses) 
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.15"  # bornes de presidio-analyzer : pip refuse alors clairement les autres versions
 dependencies = [
     "presidio-analyzer>=2.2.366",
     "fastapi>=0.115",

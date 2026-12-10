@@ -13,7 +13,7 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ### Changed
 
-- **Breaking**: Python 3.11 or later is required, as for presidio-analyzer.
+- **Breaking**: Python 3.11 to 3.14 is required, as for presidio-analyzer.
 - **Breaking**: the spaCy model `fr_core_news_md` is no longer a package dependency (PyPI refuses direct URLs). Install it with `anonymiseur-fr telecharger-modele`. If it is missing, `Anonymiseur()` raises `ModeleAbsentError` instead of letting Presidio download it silently.
 
 ### Fixed

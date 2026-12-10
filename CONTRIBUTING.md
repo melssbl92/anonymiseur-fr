@@ -4,7 +4,7 @@ Thanks for helping. Issues and pull requests are welcome in English or French.
 
 ## Setup
 
-Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11 to 3.14 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync

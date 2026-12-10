@@ -31,7 +31,7 @@ The same value always gets the same token, so the LLM understands that two menti
 
 ## Installation
 
-Python 3.11 or later.
+Python 3.11 to 3.14, the versions supported by presidio-analyzer.
 
 ```bash
 pip install git+https://github.com/melssbl92/anonymiseur-fr

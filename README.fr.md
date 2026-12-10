@@ -31,7 +31,7 @@ Une même valeur reçoit toujours le même jeton : le LLM comprend que deux ment
 
 ## Installation
 
-Python 3.11 ou plus.
+Python 3.11 à 3.14, les versions prises en charge par presidio-analyzer.
 
 ```bash
 pip install git+https://github.com/melssbl92/anonymiseur-fr

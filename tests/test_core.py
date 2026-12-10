@@ -49,3 +49,9 @@ def test_retablir_reponse_llm():
 def test_nir_invalide_non_masque(anon):
     masque, _ = anon.masquer("Référence dossier 1 85 05 78 006 084 92.")
     assert "<FR_NIR" not in masque
+
+
+def test_detecter_positions(anon):
+    texte = f"NIR {NIR}."
+    [r] = anon.detecter(texte)
+    assert (r.entity_type, texte[r.start : r.end]) == ("FR_NIR", NIR)

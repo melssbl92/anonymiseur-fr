@@ -87,13 +87,17 @@ class Anonymiseur:
         self.seuil = seuil
         self._moteur = _analyseur()
 
+    def detecter(self, texte: str) -> list[RecognizerResult]:
+        """Données personnelles trouvées, sans chevauchement, dans l'ordre du texte : ce que masquer remplace."""
+        resultats = self._moteur.analyze(texte, language="fr", entities=ENTITES, score_threshold=self.seuil)
+        return _sans_chevauchement(resultats)
+
     def masquer(self, texte: str) -> tuple[str, dict[str, str]]:
         """Remplace chaque donnée par <TYPE_n>. Une même valeur reçoit toujours le même jeton."""
-        resultats = self._moteur.analyze(texte, language="fr", entities=ENTITES, score_threshold=self.seuil)
         table: dict[str, str] = {}
         jeton_de: dict[tuple[str, str], str] = {}
         morceaux, pos = [], 0
-        for r in _sans_chevauchement(resultats):
+        for r in self.detecter(texte):
             valeur = texte[r.start : r.end]
             cle = (r.entity_type, valeur)
             if cle not in jeton_de:

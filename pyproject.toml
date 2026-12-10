@@ -5,9 +5,9 @@ description = "Masque noms, IBAN, NIR et adresses avant envoi Ã  un LLM, puis rÃ
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
-    "presidio-analyzer>=2.2",
+    "presidio-analyzer>=2.2.366",
     "fastapi>=0.115",
     "uvicorn>=0.30",
 ]

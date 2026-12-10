@@ -17,6 +17,7 @@ anonymiseur-fr = "anonymiseur_fr.cli:main"
 
 [dependency-groups]
 dev = [
+    "anonymiseur-bench",
     "pytest>=8",
     "httpx>=0.27",
     # Hors dépendances publiées : PyPI refuse les URL directes. Les utilisateurs lancent `anonymiseur-fr telecharger-modele`.
@@ -25,6 +26,12 @@ dev = [
     "mypy>=2.4.1",
     "pytest-cov>=7.1.0",
 ]
+
+[tool.uv.workspace]
+members = ["bench"]
+
+[tool.uv.sources]
+anonymiseur-bench = { workspace = true }
 
 [build-system]
 requires = ["hatchling>=1.27"]
@@ -37,9 +44,13 @@ line-length = 120
 select = ["E", "F", "I", "UP", "B"]
 ignore = ["E501"]  # la longueur est gérée par ruff format ; regex et URL restent sur une ligne
 
+[tool.ruff.lint.isort]
+known-first-party = ["anonymiseur_fr", "anonymiseur_bench"]
+
 [tool.mypy]
-files = ["src"]
+files = ["src", "bench/src"]
 disallow_untyped_defs = true
 
 [tool.pytest.ini_options]
-addopts = "--cov=anonymiseur_fr --cov-report=term-missing"
+addopts = "--cov=anonymiseur_fr --cov=anonymiseur_bench --cov-report=term-missing"
+testpaths = ["tests", "bench/tests"]

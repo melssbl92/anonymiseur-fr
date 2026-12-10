@@ -1,0 +1,22 @@
+[project]
+name = "anonymiseur-bench"
+version = "0.1.0"
+description = "Benchmark français de pseudonymisation des documents financiers : corpus factice annoté et évaluation."
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "anonymiseur-fr",
+    # Version exacte : une autre version de Faker produirait un autre corpus.
+    "faker==40.69.0",
+    "numpy>=2",
+]
+
+[project.scripts]
+bench = "anonymiseur_bench.__main__:main"
+
+[tool.uv.sources]
+anonymiseur-fr = { workspace = true }
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"

@@ -1,0 +1,23 @@
+[project]
+name = "anonymiseur-fr"
+version = "0.1.0"
+description = "Masque noms, IBAN, NIR et adresses avant envoi à un LLM, puis rétablit les valeurs dans la réponse."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "presidio-analyzer>=2.2",
+    "fr-core-news-md @ https://github.com/explosion/spacy-models/releases/download/fr_core_news_md-3.8.0/fr_core_news_md-3.8.0-py3-none-any.whl",
+]
+
+[project.scripts]
+anonymiseur-fr = "anonymiseur_fr.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true

@@ -37,6 +37,7 @@ def main(argv: list[str] | None = None) -> None:
         masque, table = anonymiseur.masquer(texte)
         # La table contient les vraies données : on ne la crée lisible que par son propriétaire.
         args.table.touch(mode=0o600)
+        args.table.chmod(0o600)  # touch ne change pas les droits d'un fichier existant
         args.table.write_text(json.dumps(table, ensure_ascii=False, indent=2), encoding="utf-8")
         sys.stdout.write(masque)
     else:

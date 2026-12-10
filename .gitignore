@@ -5,5 +5,4 @@ __pycache__/
 # tables de correspondance : contiennent les vraies données
 *.table.json
 .coverage
-coverage.xml
 dist/
